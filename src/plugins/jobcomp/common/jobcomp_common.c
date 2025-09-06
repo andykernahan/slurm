@@ -319,6 +319,10 @@ extern data_t *jobcomp_common_job_record_to_data(job_record_t *job_ptr,
 		data_set_string(data_key_set(record, "job_name"),
 				job_ptr->name);
 
+	if (job_ptr->comment)
+		data_set_string(data_key_set(record, "comment"),
+				job_ptr->comment);
+
 	if (job_ptr->resv_name)
 		data_set_string(data_key_set(record, "reservation_name"),
 				job_ptr->resv_name);
